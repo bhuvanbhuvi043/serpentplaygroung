@@ -17,6 +17,7 @@ const ui = {
     stageCards: document.getElementById('stageCards'),
     stageList: document.getElementById('stageList'),
     stageKicker: document.getElementById('stageKicker'),
+    homeSound: document.getElementById('homeSoundButton'),
     continue: document.getElementById('continueButton'),
     home: document.getElementById('homeButton'),
     drawer: document.getElementById('sidePanel'),
@@ -614,7 +615,7 @@ const game = {
     lastTouchTurnAt: 0,
     lastTick: 0,
     timer: null,
-    muted: false,
+    muted: localStorage.getItem('wordSerpentMuted') !== 'false',
     audioPrimed: false,
     reactionTimer: null,
     mood: 'ready',
@@ -711,6 +712,17 @@ function updateSoundUi() {
     ui.sound.textContent = game.muted ? '🔇' : '🔊';
     ui.sound.title = game.muted ? 'Turn sound on' : 'Mute sound';
     ui.sound.setAttribute('aria-label', game.muted ? 'Turn sound on' : 'Mute sound');
+    ui.homeSound.setAttribute('aria-pressed', String(!game.muted));
+    ui.homeSound.setAttribute('aria-label', game.muted ? 'Turn sound on' : 'Turn sound off');
+    ui.homeSound.title = game.muted ? 'Turn sound on' : 'Turn sound off';
+    ui.homeSound.innerHTML = `<span aria-hidden="true">${game.muted ? '🔇' : '🔊'}</span><span>${window.WordSerpentI18n.text(game.muted ? 'settings.soundOff' : 'settings.soundOn')}</span>`;
+}
+
+function updateWelcomeProgress() {
+    ui.stageKicker.textContent = window.WordSerpentI18n.text('progress.summary', {
+        stages: stages.length,
+        stars: totalStars(),
+    });
 }
 
 function primeAudio(welcome = false) {
@@ -1842,7 +1854,7 @@ function updateUi() {
     ui.brief.textContent = stage.brief;
     ui.gameStageLabel.textContent = stage.title;
     ui.gameStageName.textContent = stage.name;
-    ui.stageKicker.textContent = `${totalStars()} total stars • ${coinBalance()} coins`;
+    updateWelcomeProgress();
     ui.score.textContent = String(game.score);
     ui.stars.textContent = `${starCount()}/3`;
     ui.coins.textContent = String(coinBalance());
@@ -2136,7 +2148,7 @@ function openHome() {
     document.body.classList.remove('is-playing');
     ui.gameSurface.classList.add('is-hidden');
     ui.homeScreen.classList.remove('is-hidden');
-    ui.stageKicker.textContent = `${totalStars()} total stars • ${coinBalance()} coins`;
+    updateWelcomeProgress();
     updateStageCards();
 }
 
@@ -2167,6 +2179,7 @@ function togglePause() {
 
 function toggleSound() {
     game.muted = !game.muted;
+    localStorage.setItem('wordSerpentMuted', String(game.muted));
     updateSoundUi();
     if (game.muted) {
         stopMusic();
@@ -2203,6 +2216,7 @@ ui.closeDrawer.addEventListener('click', closeDrawer);
 ui.drawerScrim.addEventListener('click', closeDrawer);
 ui.clue.addEventListener('click', useClue);
 ui.sound.addEventListener('click', toggleSound);
+ui.homeSound.addEventListener('click', toggleSound);
 ui.speed.addEventListener('input', () => {
     localStorage.setItem('snakeSpeedPerfect', ui.speed.value);
     scheduleTick();

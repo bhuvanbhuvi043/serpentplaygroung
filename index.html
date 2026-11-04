@@ -3,35 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Serpent Playground Word is a mobile-friendly word-finder snake game with stages, coins, clues, stars, and touch controls.">
-    <title>Serpent Playground Word</title>
-    <link rel="stylesheet" href="src/styles/perfect-game.css?v=15">
-    <script src="src/js/perfect-game.js?v=15" defer></script>
+    <meta name="description" content="A gentle word adventure for curious minds. Guide a friendly serpent, discover English words, and play at your own pace.">
+    <meta name="theme-color" content="#fff8ed">
+    <title>Word Serpent — Little words, big worlds</title>
+    <link rel="stylesheet" href="src/styles/perfect-game.css?v=16">
+    <script src="src/js/i18n.js?v=1" defer></script>
+    <script src="src/js/perfect-game.js?v=16" defer></script>
 </head>
 <body>
     <main class="app-shell">
-        <section id="homeScreen" class="home-screen" aria-label="Serpent Playground Word menu">
+        <section id="homeScreen" class="home-screen" aria-label="Word Serpent welcome">
             <div class="home-header">
                 <div class="brand-row">
                     <img class="game-logo" src="assets/images/serpent-playground-word-logo.png" alt="Serpent Playground Word logo">
                     <div>
-                        <h1>Serpent Playground Word</h1>
-                        <p id="stageKicker">50 Word Finder Stages</p>
+                        <p class="brand-eyebrow" data-i18n="brand.eyebrow">A little word adventure</p>
+                        <h1 data-i18n="brand.name">Word Serpent</h1>
                     </div>
                 </div>
-
                 <div class="home-actions">
-                    <button id="continueButton" class="primary-button" type="button">Continue</button>
+                    <button id="homeSoundButton" class="sound-choice" type="button" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on"><span aria-hidden="true">🔇</span><span data-i18n="settings.soundOff">Sound off</span></button>
+                    <p id="stageKicker" class="welcome-progress">50 word journeys</p>
                 </div>
+            </div>
+
+            <section class="welcome-hero" aria-labelledby="welcomeTitle">
+                <div class="welcome-copy">
+                    <span class="welcome-kicker"><span aria-hidden="true">✦</span> <span data-i18n="welcome.kicker">Come as you are</span></span>
+                    <h2 id="welcomeTitle"><span data-i18n="welcome.titleFirst">Words bring us</span> <em data-i18n="welcome.titleLast">together.</em></h2>
+                    <p data-i18n="welcome.description">Meet a friendly serpent, follow the letters, and find little words that open big worlds. Take your time. Every turn is part of the adventure.</p>
+                    <div class="welcome-actions">
+                        <button id="continueButton" class="primary-button start-journey" type="button">
+                            <span data-i18n="welcome.start">Start a word journey</span><span aria-hidden="true">→</span>
+                        </button>
+                        <span class="welcome-note"><span aria-hidden="true">♡</span> <span data-i18n="welcome.note">No rush. No wrong way to learn.</span></span>
+                    </div>
+                    <div class="welcome-promises" aria-label="Made for everyone">
+                        <span><b aria-hidden="true">◷</b> <span data-i18n="welcome.promisePace">Your own pace</span></span>
+                        <span><b aria-hidden="true">⌨</b> <span data-i18n="welcome.promiseControls">Touch or keyboard</span></span>
+                        <span><b aria-hidden="true">♫</b> <span data-i18n="welcome.promiseSound">Sound is optional</span></span>
+                    </div>
+                </div>
+                <div class="welcome-art" role="img" aria-label="A smiling green serpent curls around a bright apple">
+                    <svg viewBox="0 0 420 320" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="serpentBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#91d96d"/><stop offset="1" stop-color="#3caa78"/></linearGradient>
+                            <linearGradient id="appleBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff9b68"/><stop offset="1" stop-color="#ed5964"/></linearGradient>
+                            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#615547" flood-opacity=".14"/></filter>
+                        </defs>
+                        <ellipse cx="218" cy="278" rx="144" ry="18" fill="#c6d9b7" opacity=".45"/>
+                        <g fill="#fff0bd"><path d="M88 84l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/><path d="M334 59l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><circle cx="325" cy="214" r="5"/><circle cx="93" cy="205" r="4"/></g>
+                        <path d="M115 221c25 42 93 57 146 36 42-16 65-48 54-79-10-27-46-42-88-34-42 8-69 39-56 62 10 17 36 21 57 9 17-10 21-27 11-37" fill="none" stroke="#2f9b70" stroke-width="43" stroke-linecap="round" filter="url(#softShadow)"/>
+                        <path d="M115 215c25 42 93 57 146 36 42-16 65-48 54-79-10-27-46-42-88-34-42 8-69 39-56 62 10 17 36 21 57 9 17-10 21-27 11-37" fill="none" stroke="url(#serpentBody)" stroke-width="34" stroke-linecap="round"/>
+                        <path d="M182 177c16-54 61-90 113-87 26 2 44 16 45 37 1 23-24 39-51 33-18-4-28-16-24-29" fill="none" stroke="#268e69" stroke-width="48" stroke-linecap="round"/>
+                        <path d="M182 171c16-54 61-90 113-87 26 2 44 16 45 37 1 23-24 39-51 33-18-4-28-16-24-29" fill="none" stroke="url(#serpentBody)" stroke-width="39" stroke-linecap="round"/>
+                        <ellipse cx="313" cy="111" rx="4.5" ry="7" fill="#243b35"/><ellipse cx="337" cy="118" rx="4.5" ry="7" fill="#243b35"/>
+                        <path d="M312 136c8 8 19 10 27 4" fill="none" stroke="#28634c" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M268 199c-5-8-17-7-20 2-3 10 16 23 16 23s20-13 17-23c-3-9-15-10-20-2z" fill="#fff0bd"/>
+                        <g filter="url(#softShadow)"><path d="M82 219c0-25 20-41 43-34 23-7 43 9 43 34 0 31-43 53-43 53S82 250 82 219z" fill="url(#appleBody)"/><path d="M125 184c-3-14 4-22 15-27" fill="none" stroke="#74513a" stroke-width="7" stroke-linecap="round"/><path d="M137 168c8-17 26-17 33-12-7 15-19 20-33 12z" fill="#79b75c"/><path d="M103 210c-4 8-4 15-2 20" fill="none" stroke="#ffd9b0" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>
+                        <g font-family="Georgia,serif" font-size="25" font-weight="700" fill="#6c7f5d"><text x="55" y="151" transform="rotate(-12 55 151)">A</text><text x="351" y="184" transform="rotate(10 351 184)">B</text><text x="231" y="62" transform="rotate(-8 231 62)">C</text></g>
+                    </svg>
+                    <span class="art-caption"><span aria-hidden="true">✿</span> <span data-i18n="welcome.artCaption">One word at a time</span></span>
+                </div>
+            </section>
+
+            <div class="welcome-values" aria-label="What makes this a welcoming place">
+                <article><span class="value-icon value-sun" aria-hidden="true">☼</span><div><h3 data-i18n="welcome.valuePaceTitle">Curiosity over speed</h3><p data-i18n="welcome.valuePaceBody">Pause, explore, and find your rhythm.</p></div></article>
+                <article><span class="value-icon value-heart" aria-hidden="true">♡</span><div><h3 data-i18n="welcome.valueKindTitle">Kindness in every turn</h3><p data-i18n="welcome.valueKindBody">Mistakes are simply new ways to learn.</p></div></article>
+                <article><span class="value-icon value-world" aria-hidden="true">◎</span><div><h3 data-i18n="welcome.valueWorldTitle">A world of words</h3><p data-i18n="welcome.valueWorldBody">Start in English. More languages can join the journey.</p></div></article>
             </div>
 
             <section class="menu-panel">
                 <div class="menu-copy">
-                    <h2>Choose Stage</h2>
-                    <p>Complete stages one by one and unlock the next word challenge.</p>
+                    <div><span class="section-eyebrow" data-i18n="stages.eyebrow">Pick up wherever you like</span><h2 data-i18n="stages.title">Choose a word journey</h2></div>
+                    <p data-i18n="stages.description">Explore a stage you've unlocked. You can always come back and try again.</p>
                 </div>
                 <div id="stageCards" class="stage-card-grid" aria-label="Stage cards"></div>
             </section>
+
+            <footer class="welcome-footer"><span data-i18n="footer.message">Made for curious minds, kind hearts, and every kind of learner.</span><span><span aria-hidden="true">♡</span> <span data-i18n="footer.belonging">You belong here.</span></span></footer>
         </section>
 
         <section id="gameSurface" class="game-surface is-hidden" aria-label="Serpent Playground Word game">
@@ -66,7 +116,8 @@
                 </div>
 
                 <div class="canvas-wrap">
-                    <canvas id="gameCanvas" width="600" height="780"></canvas>
+                    <canvas id="gameCanvas" width="600" height="780" tabindex="0" aria-label="Word Serpent game board" aria-describedby="boardInstructions"></canvas>
+                    <p id="boardInstructions" class="sr-only">Guide the serpent with the arrow keys or W, A, S, and D. On a touch screen, tap or drag in the direction you want to turn. Collect letters to finish a word.</p>
                     <div id="reactionBubble" class="reaction-bubble" aria-live="polite"></div>
                     <div id="messageOverlay" class="message-overlay is-visible">
                         <strong id="messageTitle">Ready</strong>
@@ -137,7 +188,7 @@
                     <button id="soundButton" class="icon-button" type="button" aria-pressed="true" aria-label="Mute sound" title="Mute sound">🔊</button>
                     <label class="speed-control">
                         <span>Pace</span>
-                        <input id="speedRange" type="range" min="220" max="620" step="10" value="360">
+                        <input id="speedRange" type="range" min="220" max="620" step="10" value="460" aria-label="Game pace. Higher values are slower.">
                     </label>
                 </div>
             </aside>

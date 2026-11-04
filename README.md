@@ -1,6 +1,6 @@
 # Serpent Playground Word
 
-Serpent Playground Word is a mobile-first word-finder snake game. Players guide a snake, collect letter apples, build hidden English words, earn stars and limited coins, unlock stages, and use paid clues when they need help.
+Word Serpent is a welcoming, mobile-first word adventure. Players guide a friendly serpent, collect letter apples, discover English words, and explore at their own pace. The redesign is guided by a simple idea: curiosity brings people together, and everyone deserves a kind place to learn.
 
 Version: 1.0.0
 
@@ -18,6 +18,10 @@ Live game: https://bhuvanbhuvi043.github.io/serpentplaygroung/
 - Reaction emojis, generated background music, and browser speech for snake voice.
 - Responsive phone layout with a taller 20 by 26 play board.
 - Custom Serpent Playground Word logo and active board artwork.
+- A gentler welcome that values curiosity, kindness, and belonging over speed.
+- Sound starts off and can be turned on or off from the welcome screen or game menu.
+- Translation-ready English copy catalog with in-page fallback text.
+- Clear keyboard focus, larger touch targets, reduced-motion support, and forced-color outlines.
 
 ## Folder Structure
 
@@ -27,6 +31,7 @@ Live game: https://bhuvanbhuvi043.github.io/serpentplaygroung/
 |   `-- images/         Logo and active board backgrounds
 |-- src/
 |   |-- js/
+|   |   |-- i18n.js         English copy catalog and locale entry point
 |   |   `-- perfect-game.js
 |   `-- styles/
 |       `-- perfect-game.css
@@ -61,7 +66,14 @@ You can also run any static web server from this folder, because the game is a b
 - Stage 1 starts with the letters `E N D T`, allowing words such as `END`, `NET`, and `TEN`.
 - Clues highlight the next useful letter and cost 5 coins.
 - Coins are intentionally limited so clues stay valuable.
-- Sound and snake speech start enabled and can be muted from the mission drawer.
+- Sound and snake speech are optional and can be enabled from the welcome screen or mission drawer.
+
+## Design Principles
+
+- **Belonging:** friendly, plain language welcomes different ages and learning levels without assuming a player's background.
+- **Agency:** players can choose sound, pace, touch, or keyboard controls.
+- **Kind feedback:** mistakes invite another try instead of shame or punishment.
+- **Room to grow:** English is the first language; `src/js/i18n.js` keeps the welcome copy in a keyed catalog so more languages can be added with reviewed translations.
 
 ## Copyright And License
 
