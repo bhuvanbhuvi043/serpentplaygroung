@@ -1,23 +1,34 @@
 # Play Store Release Checklist
 
-Use the signed Android App Bundle for Play Console:
+## Build the Android bundle
 
-```text
-outputs/android/serpent-playground-word-v1.0.0-release.aab
+Install Android SDK Platform 36 and use Gradle 9.3.1. The release build reads the upload key settings from `android/keystore.properties` or from the file specified by `SERPENT_SIGNING_PROPERTIES`. A relative `storeFile` is resolved from the folder containing that properties file. Keep both the properties file and the private key out of Git.
+
+Run the following command from the repository root to build the signed bundle.
+
+```sh
+gradle -p android :app:bundleRelease
 ```
 
-Use the APK only for direct phone testing:
+Gradle writes the Android App Bundle for Google Play to this path.
 
 ```text
-outputs/android/serpent-playground-word-v1.0.0-release.apk
+android/app/build/outputs/bundle/release/app-release.aab
+```
+
+The versioned copy for closed testing uses this filename.
+
+```text
+outputs/android/serpent-playground-word-v1.0.1-release.aab
 ```
 
 ## App Details
 
 - App name: Serpent Playground Word
 - Package name: com.bhuvanbhuvi043.serpentplaygroundword
-- Version name: 1.0.0
-- Version code: 1
+- Android version 1.0.1 (version code 2)
+- Minimum Android 7.0 (API 24) for Play automatic protection
+- Target Android 16 (API 36)
 - Category: Game
 - Suggested genre: Educational or Word
 - Privacy policy URL: https://bhuvanbhuvi043.github.io/serpentplaygroung/privacy.html
@@ -66,12 +77,15 @@ The app stores gameplay progress locally on the device only.
 ## Release Notes
 
 ```text
-First release of Serpent Playground Word: 50 offline word-finder snake stages with mobile touch controls, stars, coins, clues, and colorful gameplay.
+<en-US>
+Explore 50 offline word puzzles with a gentler starting pace and larger touch controls. Sound starts off, and the game remembers your choice. This update also adds clearer keyboard instructions and support for Android 16.
+</en-US>
 ```
 
-## Before Production
+## Closed testing
 
-- Upload the `.aab` file.
-- Enable Play App Signing when prompted.
-- Complete store listing, app access, ads declaration, content rating, target audience, Data Safety, and privacy policy.
-- If the Play developer account is a newer personal account, complete the required closed testing period before production access.
+- Complete the game setup tasks, including the store listing and app-level trader declaration.
+- Select the countries and testers for the **Closed testing – Alpha** track.
+- Upload the signed bundle, check its version, add the release notes and review any errors.
+- Check the changes in Publishing overview before sending them for review.
+- Wait for the release to become available to testers before sharing the opt-in link.

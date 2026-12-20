@@ -2,7 +2,7 @@
 
 Word Serpent is a welcoming, mobile-first word adventure. Players guide a friendly serpent, collect letter apples, discover English words, and explore at their own pace. The redesign is guided by a simple idea: curiosity brings people together, and everyone deserves a kind place to learn.
 
-Version: 1.0.0
+The web game is at version 1.0.0. The [Android build](PLAY_STORE_CHECKLIST.md) is version 1.0.1 (build 2) for Android 7.0 and later.
 
 Live game: https://bhuvanbhuvi043.github.io/serpentplaygroung/
 
